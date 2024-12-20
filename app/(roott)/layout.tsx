@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Roboto } from "next/font/google";
-import "./globals.css";
+import "../globals.css";
 import Navbar from "@/components/NavBar";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
@@ -83,7 +83,7 @@ const footerLinks = {
     { name: "Meta", href: "https://facebook.com/nouh.benzina.39" },
     {
       name: "LinkedIn",
-      href: "https://www.linkedin.com/in/nouh-ben-zina-5b6703202/",
+      href: "https://www.linkedin.com/in/nouh-ben-zina/",
     },
   ],
   contact: {

@@ -19,7 +19,7 @@ const HeroSection = () => {
   const [isHovered, setIsHovered] = useState(false);
 
   const handleDownloadResume = () => {
-    window.open("/CV.pdf", "_blank");
+    window.open("/cv", "_blank");
   };
 
   const containerVariants = {

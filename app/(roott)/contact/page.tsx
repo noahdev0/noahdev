@@ -30,7 +30,7 @@ const ContactPage = () => {
     subject: "",
     message: "",
   });
-
+  //  const { email, subject, message , name } = data;
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (
@@ -50,7 +50,7 @@ const ContactPage = () => {
     try {
       await new Promise((resolve) => setTimeout(resolve, 1000));
 
-      const response = await fetch("/api/contact", {
+      const response = await fetch("/api/email", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
