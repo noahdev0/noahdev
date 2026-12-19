@@ -98,7 +98,7 @@ const ThreeDPlayground = () => {
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => setIsPlaying(!isPlaying)}
-            className="p-2 rounded-lg bg-gray-100 hover:bg-gray-200"
+            className="p-2 rounded-lg bg-secondary hover:bg-accent"
           >
             {isPlaying ? (
               <Pause className="w-6 h-6" />
@@ -110,7 +110,7 @@ const ThreeDPlayground = () => {
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => setCurrentColor((currentColor + 1) % colors.length)}
-            className="p-2 rounded-lg bg-gray-100 hover:bg-gray-200"
+            className="p-2 rounded-lg bg-secondary hover:bg-accent"
           >
             <Shuffle className="w-6 h-6" />
           </motion.button>
@@ -123,7 +123,7 @@ const ThreeDPlayground = () => {
             key={key}
             onClick={() => setActiveDemo(key)}
             className={`p-4 rounded-lg flex flex-col items-center gap-2 ${
-              activeDemo === key ? "bg-blue-100" : "bg-gray-100"
+              activeDemo === key ? "bg-primary/15 text-primary" : "bg-secondary"
             }`}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}

@@ -86,19 +86,19 @@ const ContactPage = () => {
 
   const contactMethods = [
     {
-      icon: <MailIcon className="h-6 w-6 text-blue-600" />,
+      icon: <MailIcon className="h-6 w-6 text-primary" />,
       title: "Email",
       value: "nouhbenzina@gmail.com",
       link: "mailto:nouhbenzina@gmail.com",
     },
     {
-      icon: <PhoneIcon className="h-6 w-6 text-green-600" />,
+      icon: <PhoneIcon className="h-6 w-6 text-primary" />,
       title: "Phone",
-      value: "+213 XX XX XX XX",
+      value: "0783 37 05 24",
       link: "tel:+213783370524",
     },
     {
-      icon: <MapPinIcon className="h-6 w-6 text-red-600" />,
+      icon: <MapPinIcon className="h-6 w-6 text-primary" />,
       title: "Location",
       value: "Algeria, Blida , Chiffa",
       link: "https://maps.google.com/?q=Algeria,Blida,Chiffa",
@@ -127,7 +127,7 @@ const ContactPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-background  py-16">
+    <div className="min-h-screen py-16">
       <motion.div
         className="container mx-auto px-4 max-w-6xl"
         initial="hidden"
@@ -172,12 +172,12 @@ const ContactPage = () => {
                         {method.icon}
                       </div>
                       <div>
-                        <h3 className="font-semibold dark:text-gray-400 text-gray-800">
+                        <h3 className="font-semibold text-foreground">
                           {method.title}
                         </h3>
                         <a
                           href={method.link}
-                          className="text-gray-600 hover:text-blue-600 transition-colors"
+                          className="text-muted-foreground hover:text-primary transition-colors"
                           target={
                             method.title === "Location" ? "_blank" : undefined
                           }

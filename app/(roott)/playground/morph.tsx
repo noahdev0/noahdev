@@ -122,7 +122,7 @@ const MorphDemo = ({ isPlaying }) => {
         </motion.div>
 
         {/* Interactive hint */}
-        <div className="absolute -bottom-12 left-1/2 -translate-x-1/2 text-sm text-gray-500 whitespace-nowrap">
+        <div className="absolute -bottom-12 left-1/2 -translate-x-1/2 text-sm text-muted-foreground whitespace-nowrap">
           Click to change shape • Move mouse to rotate
         </div>
       </div>

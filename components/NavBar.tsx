@@ -1,251 +1,126 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  Menu,
-  X,
-  Home,
-  User,
-  Code,
-  Hammer,
-  Send,
-  Moon,
-  Sun,
-} from "lucide-react";
-import { Button } from "./ui/button";
+import { AnimatePresence, motion } from "framer-motion";
+import { FileText, Menu, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "next-themes";
+import { cn } from "@/lib/utils";
 
 const navItems = [
-  { href: "/", label: "Home", icon: Home },
-  { href: "/about", label: "About", icon: User },
-  { href: "/projects", label: "Projects", icon: Code },
-  { href: "/skills", label: "Skills", icon: Hammer },
-  { href: "/contact", label: "Contact", icon: Send },
-{ href: "/playground", label: "Playground (Beta)", icon: Send }, 
+  { href: "/#work", label: "Work" },
+  { href: "/#experience", label: "Experience" },
+  { href: "/#stack", label: "Stack" },
+  { href: "/contact", label: "Contact" },
 ];
 
-const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
+function ThemeToggle() {
+  const { resolvedTheme, setTheme } = useTheme();
+  const isDark = resolvedTheme !== "light";
+  return (
+    <button
+      type="button"
+      onClick={() => setTheme(isDark ? "light" : "dark")}
+      className="relative grid h-10 w-10 place-items-center rounded-full border text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+      aria-label="Toggle light and dark theme"
+    >
+      <Sun className="h-4 w-4 scale-100 transition-transform dark:scale-0" />
+      <Moon className="absolute h-4 w-4 scale-0 transition-transform dark:scale-100" />
+    </button>
+  );
+}
+
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
-  const { theme, setTheme } = useTheme();
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY;
-      setScrolled(scrollPosition > 50);
-    };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    setIsOpen(false);
-    document.body.style.overflow = "unset";
-  }, [pathname]);
-
-  const toggleMenu = () => {
-    setIsOpen(!isOpen);
-    document.body.style.overflow = isOpen ? "unset" : "hidden";
-  };
-
-  const navVariants = {
-    hidden: { opacity: 0, y: -20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.6,
-        ease: "easeOut",
-      },
-    },
-  };
-
-  const itemVariants = {
-    closed: { opacity: 0, x: -16 },
-    open: { opacity: 1, x: 0 },
-  };
-
-  const mobileMenuVariants = {
-    closed: {
-      opacity: 0,
-      x: "100%",
-      transition: {
-        duration: 0.3,
-        ease: "easeInOut",
-        staggerChildren: 0.1,
-        staggerDirection: -1,
-      },
-    },
-    open: {
-      opacity: 1,
-      x: 0,
-      transition: {
-        duration: 0.4,
-        ease: "easeOut",
-        staggerChildren: 0.1,
-        staggerDirection: 1,
-        when: "beforeChildren",
-      },
-    },
-  };
-
   return (
-    <motion.nav
-      variants={navVariants}
-      initial="hidden"
-      animate="visible"
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-background/70 ${
-        scrolled
-          ? "bg-background/80 shadow-sm backdrop-blur-lg supports-[backdrop-filter]:bg-background/60"
-          : "md:bg-background/0"
-      }`}
-      role="navigation"
-      aria-label="Main navigation"
+    <header
+      className={cn(
+        "sticky top-0 z-50 border-b border-transparent transition-colors",
+        (scrolled || open) && "border-border bg-background/80 backdrop-blur-md"
+      )}
     >
-      <div className="container mx-auto px-4 py-4">
-        <div className="flex items-center justify-between">
+      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6" aria-label="Main">
+        <Link href="/" className="font-mono text-lg font-semibold tracking-tight">
+          noah<span className="text-primary">.dev</span>
+        </Link>
+
+        <div className="hidden items-center gap-1 md:flex">
+          {navItems.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={cn(
+                "rounded-full px-4 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground",
+                pathname === item.href && "text-foreground"
+              )}
+            >
+              {item.label}
+            </Link>
+          ))}
           <Link
-            href="/"
-            className="relative text-2xl font-bold text-primary hover:text-primary/90 transition-colors"
+            href="/cv"
+            className="ml-2 inline-flex h-10 items-center gap-2 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
           >
-            <motion.div
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="flex items-center gap-2"
-            >
-              <Code className="h-6 w-6" />
-              <span>Nouh Ben Zina</span>
-            </motion.div>
-            {pathname === "/" && (
-              <motion.div
-                className="absolute -bottom-1 left-0 w-full h-0.5 bg-primary"
-                layoutId="navbar-underline"
-              />
-            )}
+            <FileText className="h-4 w-4" aria-hidden />
+            CV
           </Link>
-
-          <div className="hidden md:flex items-center gap-1">
-            {navItems.map((item) => (
-              <Link key={item.href} href={item.href} className="relative">
-                <motion.div
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className={`
-                    flex items-center gap-2 px-4 py-2 rounded-md font-medium
-                    ${
-                      pathname === item.href
-                        ? "text-primary bg-primary/10"
-                        : "text-muted-foreground hover:text-primary hover:bg-primary/5"
-                    }
-                    transition-colors duration-200
-                  `}
-                >
-                  <item.icon className="h-4 w-4" />
-                  <span>{item.label}</span>
-                </motion.div>
-                {pathname === item.href && (
-                  <motion.div
-                    className="absolute -bottom-1 left-0 w-full h-0.5 bg-primary"
-                    layoutId="navbar-underline"
-                  />
-                )}
-              </Link>
-            ))}
-            <Button
-              variant="outline"
-              size="icon"
-              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-              className="rounded-full"
-            >
-              <Sun className="h-5 w-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-              <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-              <span className="sr-only">Toggle theme</span>
-            </Button>
+          <div className="ml-2">
+            <ThemeToggle />
           </div>
-
-          <motion.button
-            onClick={toggleMenu}
-            className="md:hidden relative z-9999 p-2 rounded-md hover:bg-primary transition-colors"
-            aria-expanded={isOpen}
-            aria-controls="mobile-menu"
-            aria-label={isOpen ? "Close menu" : "Open menu"}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={isOpen ? "close" : "menu"}
-                initial={{ opacity: 0, rotate: -90 }}
-                animate={{ opacity: 1, rotate: 0 }}
-                exit={{ opacity: 0, rotate: 90 }}
-                transition={{ duration: 0.2 }}
-              >
-                {isOpen ? (
-                  <X className="h-6 w-6" />
-                ) : (
-                  <Menu className="h-6 w-6" />
-                )}
-              </motion.div>
-            </AnimatePresence>
-          </motion.button>
-
-          <AnimatePresence>
-            {isOpen && (
-              <motion.div
-                id="mobile-menu"
-                className="fixed inset-0  bg-background backdrop-blur-sm min-h-screen md:hidden flex items-center justify-center"
-                variants={mobileMenuVariants}
-                initial="closed"
-                animate="open"
-                exit="closed"
-              >
-                <motion.div className="flex flex-col items-center gap-8">
-                  {navItems.map((item, index) => (
-                    <motion.div
-                      key={item.href}
-                      variants={itemVariants}
-                      className="relative"
-                      custom={index}
-                    >
-                      <Link href={item.href}>
-                        <motion.div
-                          onClick={toggleMenu}
-                          whileHover={{ scale: 1.1 }}
-                          whileTap={{ scale: 0.9 }}
-                          className={`
-                            flex items-center gap-4 text-2xl font-bold
-                            ${
-                              pathname === item.href
-                                ? "text-primary"
-                                : "text-foreground hover:text-primary"
-                            }
-                            transition-colors duration-200
-                          `}
-                        >
-                          <item.icon className="h-8 w-8" />
-                          <span>{item.label}</span>
-                        </motion.div>
-                      </Link>
-                      {pathname === item.href && (
-                        <motion.div
-                          className="absolute -bottom-2 left-0 w-full h-0.5 bg-primary"
-                          layoutId="mobile-navbar-underline"
-                        />
-                      )}
-                    </motion.div>
-                  ))}
-                </motion.div>
-              </motion.div>
-            )}
-          </AnimatePresence>
         </div>
-      </div>
-    </motion.nav>
-  );
-};
 
-export default Navbar;
+        <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={() => setOpen((o) => !o)}
+            className="grid h-10 w-10 place-items-center rounded-full border"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </nav>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id="mobile-menu"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.18 }}
+            className="border-t md:hidden"
+          >
+            <ul className="mx-auto flex max-w-6xl flex-col px-6 py-4">
+              {[...navItems, { href: "/cv", label: "CV" }].map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    className="block py-3 text-lg font-medium transition-colors hover:text-primary"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+}
