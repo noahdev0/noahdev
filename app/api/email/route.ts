@@ -7,8 +7,6 @@ const SECRET_KEY = process.env.RESEND_SECRET_KEY;
 const TO_EMAIL = process.env.TO_EMAIL || "nouhbenzina@gmail.com";
 const FROM_EMAIL = process.env.FROM_EMAIL || "onboarding@resend.dev";
 
-// Initialize Resend
-const resend = new Resend(SECRET_KEY);
 
 // Input validation schema
 const ContactSchema = z.object({
@@ -29,13 +27,14 @@ const rateLimitMap = new Map<string, { count: number; timestamp: number }>();
 const RATE_LIMIT_WINDOW = 3600000; // 1 hour in milliseconds
 const MAX_REQUESTS = 5; // Maximum requests per hour
 
+// Visitor input goes into HTML, so escape it.
+const esc = (s: string) =>
+  s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+
 // Email template function
-const generateEmailHTML = ({
-  name,
-  email,
-  subject,
-  message,
-}: z.infer<typeof ContactSchema>) => `
+const generateEmailHTML = (input: z.infer<typeof ContactSchema>) => {
+  const [name, email, subject, message] = [input.name, input.email, input.subject, input.message].map(esc);
+  return `
 <!DOCTYPE html>
 <html>
 <head>
@@ -88,6 +87,7 @@ const generateEmailHTML = ({
 </body>
 </html>
 `;
+};
 
 // Check rate limit function
 const checkRateLimit = (ip: string): boolean => {
@@ -148,15 +148,22 @@ export const POST = async (req: NextRequest) => {
     // Generate HTML
     const html = generateEmailHTML(validatedData);
 
+    if (!SECRET_KEY) {
+      console.error("RESEND_SECRET_KEY is not set");
+      return NextResponse.json({ success: false, error: "Email is not configured" }, { status: 500 });
+    }
+
     // Send email
-    const res = await resend.emails.send({
+    const { error } = await new Resend(SECRET_KEY).emails.send({
       from: FROM_EMAIL,
       to: TO_EMAIL,
       subject: `${validatedData.subject} - ${validatedData.name}`,
       html,
     });
 
-    return NextResponse.json({ success: true, res });
+    if (error) throw error;
+
+    return NextResponse.json({ success: true });
   } catch (error) {
     console.error("Email sending error:", error);
 
@@ -165,7 +172,7 @@ export const POST = async (req: NextRequest) => {
         {
           success: false,
           error: "Invalid input",
-          details: error.errors,
+          details: error.issues,
         },
         { status: 400 }
       );

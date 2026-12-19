@@ -1,4 +1,4 @@
-"use clinet";
+"use client";
 import React, { useState } from "react";
 import { motion, useMotionValue, useTransform } from "framer-motion";
 import Image from "next/image";
@@ -18,7 +18,7 @@ const InteractiveCube = () => {
     <div className="relative h-96 w-full flex flex-col items-center justify-center gap-4">
       <button
         onClick={() => setIsPlaying(!isPlaying)}
-        className="absolute top-4 px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition-colors"
+        className="absolute top-4 px-4 py-2 bg-primary text-primary-foreground rounded-md hover:opacity-90 transition-colors"
       >
         {isPlaying ? "Stop Animation" : "Start Animation"}
       </button>
@@ -32,8 +32,8 @@ const InteractiveCube = () => {
           style={{
             x,
             y,
-            rotateX: isPlaying ? [0, 360] : rotateX,
-            rotateY: isPlaying ? [0, 360] : rotateY,
+            rotateX: isPlaying ? undefined : rotateX,
+            rotateY: isPlaying ? undefined : rotateY,
             transformOrigin: "center center",
           }}
           animate={

@@ -1,258 +1,110 @@
 "use client";
 import { Printer } from "lucide-react";
-import React from "react";
+import { awards, earlier, experience, featured, profile, stack } from "@/lib/content";
 
-const Page = () => {
-  const handlePrint = () => {
-    window.print();
-  };
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="p-10 max-w-4xl mx-auto text-gray-800 bg-white">
-      <div className="fixed bottom-4 right-4 flex gap-2 print:hidden">
-        <button
-          onClick={handlePrint}
-          className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 shadow-lg transition-colors"
-        >
-          <Printer size={20} />
-          <span>Save as PDF</span>
-        </button>
-      </div>
-      {/* Header */}
-      <header className="text-center mb-8">
-        <h1 className="text-4xl font-bold text-gray-800 mb-2">Nouh Benzina</h1>
-        <p className="font-semibold text-xl">Full-Stack Web Developer</p>
+    <section className="mb-7 break-inside-avoid">
+      <h2 className="mb-3 border-b-2 border-green-700 pb-1 text-lg font-bold uppercase tracking-wide text-slate-900">{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+export default function CvPage() {
+  const links = [
+    { label: profile.email, href: `mailto:${profile.email}` },
+    { label: profile.phone, href: `tel:${profile.phone.replace(/\s/g, "")}` },
+    { label: "github.com/noahdev0", href: profile.github },
+    { label: "LinkedIn", href: profile.linkedin },
+    { label: new URL(profile.site).hostname, href: profile.site },
+  ];
+
+  return (
+    <div className="mx-auto max-w-4xl p-8 text-[15px] leading-relaxed md:p-12 print:p-0">
+      <button
+        onClick={() => window.print()}
+        className="fixed bottom-6 right-6 flex items-center gap-2 rounded-full bg-green-700 px-5 py-3 font-semibold text-white shadow-lg transition-colors hover:bg-green-800 print:hidden"
+      >
+        <Printer size={18} aria-hidden />
+        Save as PDF
+      </button>
+
+      <header className="mb-8">
+        <h1 className="text-4xl font-bold">{profile.legalName}</h1>
+        <p className="mt-1 text-xl font-semibold text-green-700">
+          {profile.role} · {profile.location}
+        </p>
+        <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-600">
+          {links.map((l) => (
+            <li key={l.href}>
+              <a href={l.href} className="hover:text-green-700 hover:underline">
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
       </header>
 
-      {/* Contact Info */}
-      <div className="flex justify-center gap-4 flex-wrap mb-8 text-blue-600">
-        <a href="mailto:nouhbenzina@gmail.com" className="hover:text-blue-800">
-          nouhbenzina@gmail.com
-        </a>
-        <span>|</span>
-        <a
-          href="https://linkedin.com/in/nouh-ben-zina"
-          className="hover:text-blue-800"
-        >
-          LinkedIn
-        </a>
-        <span>|</span>
-        <a href="https://github.com/noahdev0" className="hover:text-blue-800">
-          GitHub
-        </a>
-        <span>|</span>
-        <a href="https://noahdev0.me" className="hover:text-blue-800">
-          Portfolio
-        </a>
-        <span>|</span>
-        <span>+213 783 370 524</span>
-      </div>
+      <Section title="Summary">
+        <p>{profile.summary}</p>
+      </Section>
 
-      {/* Summary */}
-      <section className="mb-8">
-        <h2 className="text-2xl font-bold text-gray-800 mb-4 pb-2 border-b-2 border-blue-500">
-          Professional Summary
-        </h2>
-        <p>
-          Accomplished Full-Stack Web Developer with expertise in modern
-          JavaScript frameworks and a proven track record of delivering
-          high-performance web applications. Specialized in Next.js, React, and
-          Node.js ecosystems, with strong experience in both SQL and NoSQL
-          databases.
-        </p>
-      </section>
-
-      {/* Experience */}
-      <section className="mb-8">
-        <h2 className="text-2xl font-bold text-gray-800 mb-4 pb-2 border-b-2 border-blue-500">
-          Professional Experience
-        </h2>
-
-        {/* Foorweb */}
-        <div className="mb-6">
-          <div className="flex justify-between items-center mb-2">
-            <h3 className="text-xl font-semibold">
-              Next.js Developer | Foorweb
-            </h3>
-            <span className="text-gray-600">June 2023 - April 2024</span>
-          </div>
-          <ul className="list-disc pl-5 space-y-1">
-            <li>
-              Spearheaded development of performant web applications using React
-              and Next.js
-            </li>
-            <li>
-              Engineered robust backend solutions using Express and Adonis
-            </li>
-            <li>
-              Implemented dual-database architecture utilizing MongoDB and
-              PostgreSQL
-            </li>
-            <li>
-              Achieved significant performance improvements in page load times
-            </li>
-            <li>
-              Led cross-functional collaboration initiatives for client
-              requirement implementation
-            </li>
-          </ul>
+      <Section title="Experience">
+        <div className="space-y-5">
+          {experience.map((job) => (
+            <div key={job.company} className="break-inside-avoid">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 className="font-bold">
+                  {job.role} · {job.company}
+                </h3>
+                <span className="text-sm text-slate-600">{job.period}</span>
+              </div>
+              <ul className="mt-1 list-disc space-y-0.5 pl-5">
+                {job.points.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
+      </Section>
 
-        {/* Feeef */}
-        <div className="mb-6">
-          <div className="flex justify-between items-center mb-2">
-            <h3 className="text-xl font-semibold">
-              Full-Stack Web Developer | Feeef
-            </h3>
-            <span className="text-gray-600">April 2024 - September 2024</span>
-          </div>
-          <ul className="list-disc pl-5 space-y-1">
-            <li>
-              Architected and developed full-stack applications using React and
-              Next.js
-            </li>
-            <li>
-              Designed and implemented RESTful APIs using Express and Adonis
-            </li>
-            <li>
-              Managed complex data architectures across MongoDB and PostgreSQL
-            </li>
-            <li>Delivered critical features under strict deadlines</li>
-            <li>Improved system stability through strategic bug resolution</li>
-          </ul>
+      <Section title="Projects">
+        <div className="space-y-4">
+          {[...featured, ...earlier].map((p) => (
+            <div key={p.name} className="break-inside-avoid">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 className="font-bold">
+                  {p.name} <span className="font-normal text-slate-600">· {p.tagline}</span>
+                </h3>
+                <span className="text-sm text-slate-600">{p.year}</span>
+              </div>
+              <p>{p.description}</p>
+              <p className="text-sm text-slate-600">{p.stack.join(" · ")}</p>
+            </div>
+          ))}
         </div>
+      </Section>
 
-        {/* CSEN */}
-        <div className="mb-6">
-          <div className="flex justify-between items-center mb-2">
-            <h3 className="text-xl font-semibold">
-              Full-Stack Developer | CSEN
-            </h3>
-            <span className="text-gray-600">2022 - 2023</span>
-          </div>
-          <ul className="list-disc pl-5 space-y-1">
-            <li>
-              Built and maintained web applications using React and Next.js
-            </li>
-            <li>
-              Implemented efficient data management solutions using MongoDB and
-              PostgreSQL
-            </li>
-            <li>Optimized backend performance using Express and Adonis</li>
-          </ul>
-        </div>
-      </section>
+      <Section title="Skills">
+        <dl className="grid gap-x-6 gap-y-1 sm:grid-cols-[10rem_1fr]">
+          {stack.map((g) => (
+            <div key={g.group} className="contents">
+              <dt className="font-semibold">{g.group}</dt>
+              <dd>{g.items.join(", ")}</dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
 
-      {/* Projects */}
-      <section className="mb-8">
-        <h2 className="text-2xl font-bold text-gray-800 mb-4 pb-2 border-b-2 border-blue-500">
-          Notable Projects
-        </h2>
-
-        <div className="mb-6">
-          <h3 className="text-xl font-semibold mb-2">
-            EGSDZ - Educational Platform
-          </h3>
-          <ul className="list-disc pl-5 space-y-1">
-            <li>
-              Built comprehensive learning platform for civil engineering
-              students
-            </li>
-            <li>
-              <strong>Tech Stack</strong>: Next.js, Express.js, Redis, MongoDB,
-              Redux Toolkit
-            </li>
-            <li>
-              Implemented responsive design using Framer Motion, Tailwind CSS,
-              and ShadCN
-            </li>
-          </ul>
-        </div>
-
-        <div className="mb-6">
-          <h3 className="text-xl font-semibold mb-2">
-            Feeef - E-commerce Platform
-          </h3>
-          <ul className="list-disc pl-5 space-y-1">
-            <li>Developed Shopify-like platform for online store management</li>
-            <li>
-              <strong>Tech Stack</strong>: Adonis.js, PostgreSQL, Redis,
-              Next.js, React, Remix
-            </li>
-            <li>
-              Integrated advanced features using modern frontend technologies
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      {/* Skills */}
-      <section className="mb-8">
-        <h2 className="text-2xl font-bold text-gray-800 mb-4 pb-2 border-b-2 border-blue-500">
-          Technical Skills
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div>
-            <h3 className="text-xl font-semibold mb-2">Frontend</h3>
-            <ul className="list-disc pl-5 space-y-1">
-              <li>React.js, Next.js</li>
-              <li>Tailwind CSS, Bootstrap</li>
-              <li>Framer Motion, ShadCN</li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-xl font-semibold mb-2">Backend</h3>
-            <ul className="list-disc pl-5 space-y-1">
-              <li>Node.js, Express.js, Adonis.js</li>
-              <li>REST API Design</li>
-              <li>Redis</li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-xl font-semibold mb-2">Databases</h3>
-            <ul className="list-disc pl-5 space-y-1">
-              <li>MongoDB</li>
-              <li>PostgreSQL</li>
-              <li>SQLite</li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-xl font-semibold mb-2">Tools & Others</h3>
-            <ul className="list-disc pl-5 space-y-1">
-              <li>Git, GitHub</li>
-              <li>Docker</li>
-              <li>API Integration</li>
-              <li>Performance Optimization</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* Education */}
-      <section className="mb-8">
-        <h2 className="text-2xl font-bold text-gray-800 mb-4 pb-2 border-b-2 border-blue-500">
-          Education
-        </h2>
-        <h3 className="text-xl font-semibold">
-          {` Bachelor's Degree in Technology`}
-        </h3>
-        <p>Saad Dahlab University (2021 - 2024)</p>
-      </section>
-
-      {/* Achievements */}
-      <section>
-        <h2 className="text-2xl font-bold text-gray-800 mb-4 pb-2 border-b-2 border-blue-500">
-          Achievements
-        </h2>
-        <ul className="list-disc pl-5 space-y-1">
-          <li>Winner - Coding Master Hackathon (2nd Edition) - 2022, 2023</li>
-          <li>Winner - HackFest Hackathon</li>
+      <Section title="Awards">
+        <ul className="list-disc space-y-0.5 pl-5">
+          {awards.map((a) => (
+            <li key={a}>{a}</li>
+          ))}
         </ul>
-      </section>
+      </Section>
     </div>
   );
-};
-
-export default Page;
+}
