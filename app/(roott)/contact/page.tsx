@@ -94,7 +94,7 @@ const ContactPage = () => {
     {
       icon: <PhoneIcon className="h-6 w-6 text-primary" />,
       title: "Phone",
-      value: "+213 XX XX XX XX",
+      value: "0783 37 05 24",
       link: "tel:+213783370524",
     },
     {

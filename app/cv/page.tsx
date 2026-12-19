@@ -14,7 +14,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 export default function CvPage() {
   const links = [
     { label: profile.email, href: `mailto:${profile.email}` },
-    { label: profile.phone, href: `tel:${profile.phone.replace(/\s/g, "")}` },
+    { label: profile.phone, href: profile.phoneHref },
     { label: "github.com/noahdev0", href: profile.github },
     { label: "LinkedIn", href: profile.linkedin },
     { label: new URL(profile.site).hostname, href: profile.site },
