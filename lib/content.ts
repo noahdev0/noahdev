@@ -15,7 +15,7 @@ export const profile = {
   instagram: "https://www.instagram.com/noahbenzina/",
   telegram: "https://t.me/noahdev0",
   summary:
-    "Full-stack developer at Feeef, where I build the e-commerce platform Algerian merchants run their stores on. On the side I ship my own products: an offline-first Quran memorization app and a desktop app for installment sales. I care about the whole thing, from the database schema to the last pixel.",
+    "Full-stack developer at Feeef, where I build the e-commerce platform Algerian merchants run their stores on. Outside Feeef I also build an offline-first Quran memorization app and a desktop app for installment sales. I care about the whole thing, from the database schema to the last pixel.",
 };
 
 export type Project = {
@@ -38,7 +38,6 @@ export const featured: Project[] = [
     highlights: [
       "Store builder, orders, inventory, shipping and finance in one product",
       "Courier integrations, delivery pricing and shipping labels",
-      "Analytics dashboard fed by a daily ETL into a read-only replica",
     ],
     stack: ["AdonisJS", "PostgreSQL", "Redis", "Next.js", "React", "Docker"],
     href: "https://feeef.app",
@@ -55,7 +54,7 @@ export const featured: Project[] = [
       "Teachers record each student's recitations and absences, even with no connection; students follow their memorization part by part on their phone.",
     highlights: [
       "Offline-first web app that syncs when the network comes back",
-      "Teacher and student apps for Android and iOS",
+      "Flutter apps for teachers and students",
       "Arabic-first, right-to-left interface",
     ],
     stack: ["TypeScript", "PocketBase", "PWA", "Flutter", "Docker"],
@@ -76,10 +75,10 @@ export const featured: Project[] = [
     year: "2026",
   },
   {
-    name: "Clinix DZ CRM",
+    name: "ClinixDZ CRM",
     tagline: "WhatsApp CRM for a clinic",
     description:
-      "Adapted the open-source wacrm into a shared WhatsApp inbox and sales pipeline for a clinic's front desk.",
+      "Adapted the open-source wacrm into a shared WhatsApp inbox and sales pipeline for a clinic.",
     highlights: [
       "Mobile-first redesign of the inbox, contacts and pipeline",
       "Added Google Gemini as an AI provider",
@@ -151,7 +150,7 @@ export const experience = [
 ];
 
 export const awards = [
-  "Winner, Coding Master Hackathon (2022 and 2023)",
+  "Winner, Coding Master Hackathon (2nd Edition), 2022–2023",
   "Winner, HackFest Hackathon",
 ];
 

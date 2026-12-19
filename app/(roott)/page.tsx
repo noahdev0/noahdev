@@ -179,7 +179,7 @@ export default function Home() {
             {[
               ["2022", "Shipping to production since"],
               ["AR · FR · EN", "Interfaces I build in"],
-              ["3", "Hackathon wins"],
+              ["2", "Hackathons won"],
               ["Web · Mobile · Desktop", "Platforms I ship to"],
             ].map(([value, label]) => (
               <div key={label} className="bg-background p-6">
@@ -197,7 +197,7 @@ export default function Home() {
           id="work"
           index="01 / Work"
           title="Selected work"
-          intro="Products in daily use by merchants, teachers, shop owners and clinic staff."
+          intro="Software for merchants, Quran teachers, shop owners and a clinic."
         />
         <div className="grid gap-6 md:grid-cols-3">
           <Reveal className="md:col-span-3">
