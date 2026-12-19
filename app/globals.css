@@ -81,3 +81,37 @@
     mask-image: radial-gradient(ellipse at top, black 30%, transparent 75%);
   }
 }
+
+/* Pointer effects: --x/--y come from components/Interactive.tsx. Mouse and trackpad only. */
+.spotlight,
+.card-glow {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.spotlight {
+  background-image: radial-gradient(600px circle at var(--x) var(--y), hsl(var(--primary) / 0.1), transparent 45%),
+    linear-gradient(hsl(var(--primary) / 0.55) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--primary) / 0.55) 1px, transparent 1px);
+  background-size: auto, 48px 48px, 48px 48px;
+  mask-image: radial-gradient(260px circle at var(--x) var(--y), black, transparent);
+}
+.card-glow {
+  background: radial-gradient(420px circle at var(--x) var(--y), hsl(var(--primary) / 0.08), transparent 45%);
+}
+/* Border that lights up near the cursor: a 1px ring cut out of a radial gradient. */
+.card-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(260px circle at var(--x) var(--y), hsl(var(--primary)), transparent 70%);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+@media (hover: hover) and (pointer: fine) {
+  :hover > .spotlight,
+  :hover > .card-glow {
+    opacity: 1;
+  }
+}
