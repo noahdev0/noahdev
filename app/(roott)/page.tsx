@@ -327,16 +327,17 @@ export default function Home() {
 
       {/* Stack */}
       <section className="mx-auto max-w-6xl px-6 py-20 md:py-28" aria-labelledby="stack">
-        <SectionHeading id="stack" index="03 / Stack" title="Tools I use every week" />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <SectionHeading
+          id="stack"
+          index="03 / Stack"
+          title="Tools I've shipped with"
+          intro="What I have used at Feeef and in my own projects: web apps and APIs, Rust services, Flutter apps and desktop software."
+        />
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {stack.map((g, i) => (
             <Reveal key={g.group} delay={i * 0.05} className="rounded-2xl border bg-card p-6">
               <h3 className="mb-4 font-mono text-sm font-semibold text-primary">{g.group}</h3>
-              <ul className="space-y-2 text-sm">
-                {g.items.map((t) => (
-                  <li key={t}>{t}</li>
-                ))}
-              </ul>
+              <StackChips items={g.items} />
             </Reveal>
           ))}
         </div>
