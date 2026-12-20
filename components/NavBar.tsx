@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { FileText, Menu, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "next-themes";
 import { cn } from "@/lib/utils";
+import { ScrollProgress } from "@/components/Interactive";
 
 const navItems = [
   { href: "/#work", label: "Work" },
@@ -50,6 +51,7 @@ export default function Navbar() {
         (scrolled || open) && "border-border bg-background/80 backdrop-blur-md"
       )}
     >
+      <ScrollProgress />
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6" aria-label="Main">
         <Link href="/" className="font-mono text-lg font-semibold tracking-tight">
           noah<span className="text-primary">.dev</span>

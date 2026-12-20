@@ -156,9 +156,13 @@ export const awards = [
 ];
 
 export const stack = [
-  { group: "Frontend", items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"] },
-  { group: "Backend", items: ["Node.js", "AdonisJS", "Express", "Python", "FastAPI", "Django"] },
-  { group: "Data", items: ["PostgreSQL", "MongoDB", "Redis", "SQLite", "PocketBase", "Supabase"] },
-  { group: "Mobile & desktop", items: ["Flutter", "PWA", "Qt for Python"] },
-  { group: "Ops", items: ["Docker", "Dokploy", "Coolify", "Vercel", "GitHub Actions"] },
+  { group: "Languages", items: ["TypeScript", "JavaScript", "Python", "Rust", "Dart", "Go"] },
+  {
+    group: "Frontend",
+    items: ["React", "Next.js", "Astro", "Vite", "Tailwind CSS", "shadcn/ui", "TanStack Query", "Redux Toolkit", "Zustand", "Framer Motion", "Three.js"],
+  },
+  { group: "Backend", items: ["Node.js", "AdonisJS", "Express", "Hono", "Socket.IO", "Axum (Rust)", "FastAPI", "Django", "Flask", "MCP servers"] },
+  { group: "Data", items: ["PostgreSQL", "MongoDB", "Redis", "SQLite", "PocketBase", "Supabase", "Firebase", "Prisma", "Drizzle"] },
+  { group: "Mobile & desktop", items: ["Flutter", "Electron", "Tauri", "Capacitor", "PWA", "Qt for Python"] },
+  { group: "Ops & testing", items: ["Docker", "Dokploy", "Coolify", "Vercel", "GitHub Actions", "Playwright", "Vitest"] },
 ];

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, FileText, Mail, MapPin, Send } from "lucide-react";
 import Reveal from "@/components/Reveal";
+import { Magnetic, Spotlight, Tilt } from "@/components/Interactive";
 import { GithubIcon, LinkedinIcon } from "@/components/BrandIcons";
 import { awards, earlier, experience, featured, profile, stack, type Project } from "@/lib/content";
 import { cn } from "@/lib/utils";
@@ -35,8 +36,20 @@ function Screenshot({ project, className }: { project: Project; className?: stri
   const alt = `Screenshot of ${project.name}`;
   return (
     <div className={cn("relative overflow-hidden rounded-lg border bg-muted", className)}>
-      <Image src={project.image.light} alt={alt} width={1918} height={902} className="h-full w-full object-cover object-top dark:hidden" />
-      <Image src={project.image.dark} alt={alt} width={1918} height={902} className="hidden h-full w-full object-cover object-top dark:block" />
+      <Image
+        src={project.image.light}
+        alt={alt}
+        width={1918}
+        height={902}
+        className="h-full w-full object-cover object-top dark:hidden"
+      />
+      <Image
+        src={project.image.dark}
+        alt={alt}
+        width={1918}
+        height={902}
+        className="hidden h-full w-full object-cover object-top dark:block"
+      />
     </div>
   );
 }
@@ -94,7 +107,7 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden" aria-labelledby="hero-title">
+      <Spotlight className="overflow-hidden" aria-labelledby="hero-title">
         <div className="bg-grid pointer-events-none absolute inset-0 -z-10" aria-hidden />
         <div
           className="pointer-events-none absolute left-1/2 top-[-10rem] -z-10 h-[30rem] w-[50rem] -translate-x-1/2 rounded-full bg-primary/15 blur-3xl"
@@ -115,31 +128,51 @@ export default function Home() {
               people <span className="text-primary">run their business on.</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-              I&apos;m {profile.name}, a full-stack developer from Algeria. I ship e-commerce platforms, offline-first apps and desktop
-              software, from the database to the last pixel.
+              I&apos;m {profile.name}, a full-stack developer from Algeria. I ship e-commerce platforms, offline-first apps and
+              desktop software, from the database to the last pixel.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href="#work"
-                className="inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 font-semibold text-primary-foreground transition-opacity hover:opacity-90"
-              >
-                See my work
-                <ArrowRight className="h-4 w-4" aria-hidden />
-              </Link>
-              <Link
-                href="/cv"
-                className="inline-flex h-12 items-center gap-2 rounded-full border px-6 font-semibold transition-colors hover:border-primary hover:text-primary"
-              >
-                <FileText className="h-4 w-4" aria-hidden />
-                Download CV
-              </Link>
+              <Magnetic>
+                <Link
+                  href="#work"
+                  className="inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+                >
+                  See my work
+                  <ArrowRight className="h-4 w-4" aria-hidden />
+                </Link>
+              </Magnetic>
+              <Magnetic>
+                <Link
+                  href="/cv"
+                  className="inline-flex h-12 items-center gap-2 rounded-full border px-6 font-semibold transition-colors hover:border-primary hover:text-primary"
+                >
+                  <FileText className="h-4 w-4" aria-hidden />
+                  Download CV
+                </Link>
+              </Magnetic>
             </div>
             <div className="mt-8 flex items-center gap-2">
               {[
-                { href: profile.github, label: "GitHub", icon: <GithubIcon className="h-5 w-5" /> },
-                { href: profile.linkedin, label: "LinkedIn", icon: <LinkedinIcon className="h-5 w-5" /> },
-                { href: `mailto:${profile.email}`, label: "Email", icon: <Mail className="h-5 w-5" aria-hidden /> },
-                { href: profile.telegram, label: "Telegram", icon: <Send className="h-5 w-5" aria-hidden /> },
+                {
+                  href: profile.github,
+                  label: "GitHub",
+                  icon: <GithubIcon className="h-5 w-5" />,
+                },
+                {
+                  href: profile.linkedin,
+                  label: "LinkedIn",
+                  icon: <LinkedinIcon className="h-5 w-5" />,
+                },
+                {
+                  href: `mailto:${profile.email}`,
+                  label: "Email",
+                  icon: <Mail className="h-5 w-5" aria-hidden />,
+                },
+                {
+                  href: profile.telegram,
+                  label: "Telegram",
+                  icon: <Send className="h-5 w-5" aria-hidden />,
+                },
               ].map((s) => (
                 <a
                   key={s.label}
@@ -156,8 +189,11 @@ export default function Home() {
           </div>
 
           <div className="mx-auto w-full max-w-sm">
-            <div className="relative">
-              <div className="absolute -inset-3 -z-10 rounded-[2rem] bg-gradient-to-br from-primary/40 to-transparent blur-2xl" aria-hidden />
+            <Tilt max={6} className="rounded-[1.75rem]">
+              <div
+                className="absolute -inset-3 -z-10 rounded-[2rem] bg-gradient-to-br from-primary/40 to-transparent blur-2xl"
+                aria-hidden
+              />
               <Image
                 src="/about.jpg"
                 alt={`Portrait of ${profile.name}`}
@@ -170,7 +206,7 @@ export default function Home() {
                 <MapPin className="h-4 w-4 text-primary" aria-hidden />
                 {profile.location}
               </div>
-            </div>
+            </Tilt>
           </div>
         </div>
 
@@ -189,7 +225,7 @@ export default function Home() {
             ))}
           </dl>
         </div>
-      </section>
+      </Spotlight>
 
       {/* Work */}
       <section className="mx-auto max-w-6xl px-6 py-20 md:py-28" aria-labelledby="work">
@@ -201,11 +237,15 @@ export default function Home() {
         />
         <div className="grid gap-6 md:grid-cols-3">
           <Reveal className="md:col-span-3">
-            <ProjectCard project={main} large />
+            <Tilt max={2}>
+              <ProjectCard project={main} large />
+            </Tilt>
           </Reveal>
           {rest.map((p, i) => (
             <Reveal key={p.name} delay={i * 0.08}>
-              <ProjectCard project={p} />
+              <Tilt>
+                <ProjectCard project={p} />
+              </Tilt>
             </Reveal>
           ))}
         </div>
@@ -214,27 +254,29 @@ export default function Home() {
           <h3 className="mb-6 font-mono text-sm uppercase tracking-widest text-muted-foreground">Earlier projects</h3>
           <div className="grid gap-6 md:grid-cols-2">
             {earlier.map((p) => (
-              <article key={p.name} className="flex flex-col gap-4 rounded-2xl border bg-card p-5 transition-colors hover:border-primary/60">
-                <Screenshot project={p} className="aspect-[16/8]" />
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <h4 className="font-mono text-lg font-bold">{p.name}</h4>
-                    <p className="text-sm text-muted-foreground">{p.tagline}</p>
+              <Tilt key={p.name}>
+                <article className="flex h-full flex-col gap-4 rounded-2xl border bg-card p-5 transition-colors hover:border-primary/60">
+                  <Screenshot project={p} className="aspect-[16/8]" />
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <h4 className="font-mono text-lg font-bold">{p.name}</h4>
+                      <p className="text-sm text-muted-foreground">{p.tagline}</p>
+                    </div>
+                    {p.href && (
+                      <a
+                        href={p.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Open ${p.name}`}
+                        className="grid h-10 w-10 shrink-0 place-items-center rounded-full border transition-colors hover:border-primary hover:text-primary"
+                      >
+                        <ArrowUpRight className="h-4 w-4" aria-hidden />
+                      </a>
+                    )}
                   </div>
-                  {p.href && (
-                    <a
-                      href={p.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Open ${p.name}`}
-                      className="grid h-10 w-10 shrink-0 place-items-center rounded-full border transition-colors hover:border-primary hover:text-primary"
-                    >
-                      <ArrowUpRight className="h-4 w-4" aria-hidden />
-                    </a>
-                  )}
-                </div>
-                <StackChips items={p.stack} />
-              </article>
+                  <StackChips items={p.stack} />
+                </article>
+              </Tilt>
             ))}
           </div>
         </Reveal>
@@ -285,16 +327,17 @@ export default function Home() {
 
       {/* Stack */}
       <section className="mx-auto max-w-6xl px-6 py-20 md:py-28" aria-labelledby="stack">
-        <SectionHeading id="stack" index="03 / Stack" title="Tools I use every week" />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <SectionHeading
+          id="stack"
+          index="03 / Stack"
+          title="Tools I've shipped with"
+          intro="What I have used at Feeef and in my own projects: web apps and APIs, Rust services, Flutter apps and desktop software."
+        />
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {stack.map((g, i) => (
             <Reveal key={g.group} delay={i * 0.05} className="rounded-2xl border bg-card p-6">
               <h3 className="mb-4 font-mono text-sm font-semibold text-primary">{g.group}</h3>
-              <ul className="space-y-2 text-sm">
-                {g.items.map((t) => (
-                  <li key={t}>{t}</li>
-                ))}
-              </ul>
+              <StackChips items={g.items} />
             </Reveal>
           ))}
         </div>
@@ -313,20 +356,24 @@ export default function Home() {
               I&apos;m open to freelance work and interesting collaborations. Tell me what you&apos;re building.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <a
-                href={`mailto:${profile.email}`}
-                className="inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 font-semibold text-primary-foreground transition-opacity hover:opacity-90"
-              >
-                <Mail className="h-4 w-4" aria-hidden />
-                {profile.email}
-              </a>
-              <Link
-                href="/contact"
-                className="inline-flex h-12 items-center gap-2 rounded-full border bg-background px-6 font-semibold transition-colors hover:border-primary hover:text-primary"
-              >
-                Send a message
-                <ArrowRight className="h-4 w-4" aria-hidden />
-              </Link>
+              <Magnetic>
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+                >
+                  <Mail className="h-4 w-4" aria-hidden />
+                  {profile.email}
+                </a>
+              </Magnetic>
+              <Magnetic>
+                <Link
+                  href="/contact"
+                  className="inline-flex h-12 items-center gap-2 rounded-full border bg-background px-6 font-semibold transition-colors hover:border-primary hover:text-primary"
+                >
+                  Send a message
+                  <ArrowRight className="h-4 w-4" aria-hidden />
+                </Link>
+              </Magnetic>
             </div>
           </div>
         </Reveal>
